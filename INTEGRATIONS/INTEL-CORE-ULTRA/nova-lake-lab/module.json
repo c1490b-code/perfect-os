@@ -1,0 +1,26 @@
+{
+  "name": "Intel Nova Lake Research and Architecture Lab",
+  "id": "intel-nova-lake-lab",
+  "module_version": "1.0.0",
+  "perfect_os_compatibility": "2.0",
+  "category": "hardware",
+  "platform": "Android ARM64 / Termux / Web",
+  "runtime": "Python",
+  "launcher": "launch.sh",
+  "command": "bin/intel-nova-lake",
+  "capabilities": [
+    "Nova Lake research database",
+    "Core Ultra Series 4 tracking",
+    "Intel processor catalogue integration",
+    "Hybrid CPU architecture modelling",
+    "Processor specification comparison",
+    "Architecture research status tracking",
+    "Mobile and browser interface"
+  ],
+  "execution_policy": {
+    "local_execution": true,
+    "hardware_emulation": false,
+    "external_services_required": false,
+    "unverified_specifications_labelled": true
+  }
+}

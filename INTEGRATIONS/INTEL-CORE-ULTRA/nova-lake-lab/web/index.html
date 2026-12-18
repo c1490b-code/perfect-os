@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PERFECT-OS | Nova Lake Lab</title>
+<style>
+body{margin:0;padding:20px;background:#101827;color:#eef5ff;font:16px Arial}
+main{max-width:1050px;margin:auto}
+section{background:#1b2940;padding:18px;border-radius:12px;margin:16px 0}
+h1{color:#7dc4ff}
+input,button{padding:12px;border:0;border-radius:7px;margin:5px}
+input{width:min(90%,500px)}
+button{background:#087ee5;color:white}
+small,.muted{color:#aebed3}
+.card{background:#253650;padding:12px;margin:8px 0;border-radius:8px}
+table{width:100%;border-collapse:collapse}
+td,th{text-align:left;padding:9px;border-bottom:1px solid #40516b}
+.scroll{overflow-x:auto}
+pre{white-space:pre-wrap;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<main>
+<h1>PERFECT-OS / INTEL NOVA LAKE</h1>
+<p>Nova Lake research, Core Ultra Series 4 tracking and architecture modelling.</p>
+
+<section>
+<h2>Research status</h2>
+<div id="facts">Loading research...</div>
+</section>
+
+<section>
+<h2>Conceptual architecture</h2>
+<div class="card">Performance core subsystem</div>
+<div class="card">Efficiency core subsystem</div>
+<div class="card">Low-power core subsystem</div>
+<div class="card">Cache hierarchy and memory subsystem</div>
+<div class="card">Graphics, I/O and AI acceleration research</div>
+<p class="muted">Conceptual model only. Not an Intel hardware emulator or a confirmed die layout.</p>
+</section>
+
+<section>
+<h2>Intel Core Ultra processor catalogue</h2>
+<input id="search" placeholder="Search processor specifications">
+<p id="count" class="muted">Loading...</p>
+<div class="scroll">
+<table>
+<thead><tr><th>Processor</th><th>Code name</th><th>Status</th><th>Details</th></tr></thead>
+<tbody id="results"></tbody>
+</table>
+</div>
+<pre id="details"></pre>
+</section>
+
+<section>
+<h2>Research classification</h2>
+<p>Confirmed information and reported/unconfirmed information are stored separately.</p>
+<p class="muted">Data source: existing Intel processor repository, version 1.10.</p>
+</section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+let processors=[];
+function value(row,terms){
+ const key=Object.keys(row).find(k=>terms.some(t=>k.toLowerCase().includes(t)));
+ return key?row[key]:"—";
+}
+function render(){
+ const q=$("search").value.toLowerCase();
+ const matches=processors.filter(x=>JSON.stringify(x).toLowerCase().includes(q));
+ $("count").textContent=`${matches.length} matching / ${processors.length} total`;
+ const body=$("results");body.replaceChildren();
+ for(const p of matches.slice(0,250)){
+  const tr=document.createElement("tr");
+  const vals=[
+   value(p,["product","processor"]),
+   value(p,["code name","codename"]),
+   value(p,["status"]),
+   "View specifications"
+  ];
+  vals.forEach((v,i)=>{
+   const td=document.createElement("td");
+   td.textContent=v;
+   tr.appendChild(td);
+  });
+  tr.style.cursor="pointer";
+  tr.onclick=()=>{$("details").textContent=JSON.stringify(p,null,2);};
+  body.appendChild(tr);
+ }
+}
+async function start(){
+ try{
+  const [r,c]=await Promise.all([
+   fetch("nova-lake.json"),fetch("processors.json")
+  ]);
+  if(!r.ok||!c.ok)throw Error("Data files unavailable");
+  const facts=await r.json();
+  const catalogue=await c.json();
+  processors=catalogue.processors||[];
+  $("facts").replaceChildren();
+  for(const item of facts.confirmed){
+   const d=document.createElement("div");
+   d.className="card";
+   d.textContent="CONFIRMED — "+item.field+": "+item.value;
+   $("facts").appendChild(d);
+  }
+  for(const item of facts.unconfirmed){
+   const d=document.createElement("div");
+   d.className="card";
+   d.textContent="UNCONFIRMED — "+item.field+": "+item.status;
+   $("facts").appendChild(d);
+  }
+  render();
+ }catch(e){$("facts").textContent="Load error: "+e.message;}
+}
+$("search").addEventListener("input",render);
+start();
+</script>
+</body>
+</html>

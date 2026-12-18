@@ -1,0 +1,68 @@
+{
+  "project": "Intel Nova Lake",
+  "product_family": "Intel Core Ultra Series 4",
+  "codename": "Nova Lake",
+  "research_version": "1.0.0",
+  "last_reviewed": "2026-12-18",
+  "status": "Pre-launch research",
+  "confirmed": [
+    {
+      "field": "Product family",
+      "value": "Intel Core Ultra Series 4",
+      "source": "Intel public teaser, December 2026"
+    },
+    {
+      "field": "Architecture generation",
+      "value": "Nova Lake",
+      "source": "Intel public identification"
+    },
+    {
+      "field": "Manufacturing direction",
+      "value": "Intel 18A-P",
+      "source": "Statements by Intel leadership"
+    }
+  ],
+  "unconfirmed": [
+    {
+      "field": "Final desktop and mobile SKU configurations",
+      "value": null,
+      "status": "Awaiting official specifications"
+    },
+    {
+      "field": "Maximum core counts and core arrangements",
+      "value": null,
+      "status": "Reports and leaks only"
+    },
+    {
+      "field": "Large last-level cache variants",
+      "value": null,
+      "status": "Reported; not final product specification"
+    },
+    {
+      "field": "Final clock speeds, prices and availability",
+      "value": null,
+      "status": "Awaiting official specifications"
+    }
+  ],
+  "architecture_model": {
+    "type": "Hybrid CPU research model",
+    "components": [
+      "Performance cores",
+      "Efficiency cores",
+      "Low-power efficiency cores",
+      "Cache hierarchy",
+      "Memory controller",
+      "Graphics subsystem",
+      "I/O subsystem",
+      "Power management",
+      "AI acceleration research"
+    ],
+    "note": "Conceptual component model. It does not claim to reproduce Intel's proprietary microarchitecture."
+  },
+  "sources": [
+    "https://www.intel.com/",
+    "https://www.tomshardware.com/",
+    "https://www.techspot.com/"
+  ],
+  "next_milestone": "Monitor Intel CES 2027 announcements"
+}
