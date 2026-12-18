@@ -1,0 +1,42 @@
+{
+  "name": "PERFECT-OS Official Repository",
+  "version": "2",
+  "updated": "2026-12-18T20:43:28.194595+00:00",
+  "packages": {
+    "perfect-os": {
+      "type": "local",
+      "version": "2.0.0",
+      "path": "/data/data/com.termux/files/home/PERFECT-OS",
+      "description": "PERFECT-OS platform",
+      "dependencies": []
+    },
+    "n7": {
+      "type": "local",
+      "version": "1.0.0",
+      "path": "/data/data/com.termux/files/home/N7",
+      "description": "N7 intelligence system",
+      "dependencies": []
+    },
+    "lux": {
+      "type": "local",
+      "version": "0.1.0",
+      "path": "/data/data/com.termux/files/home/PERFECT-OS/lux",
+      "description": "LUX operating system",
+      "dependencies": []
+    },
+    "ballerina": {
+      "type": "local",
+      "version": "1.0.0",
+      "path": "/data/data/com.termux/files/home/PERFECT-OS/languages/ballerina",
+      "description": "Ballerina language integration",
+      "dependencies": []
+    },
+    "hg002": {
+      "type": "local",
+      "version": "2.0.0",
+      "path": "/data/data/com.termux/files/home/PERFECT-OS/INTEGRATIONS/HG002-CASE-STUDY",
+      "description": "HG002 genomics module",
+      "dependencies": []
+    }
+  }
+}

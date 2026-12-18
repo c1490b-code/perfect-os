@@ -1,0 +1,50 @@
+{
+  "reference": {
+    "id": "GRCh38",
+    "name": "GRCh38 Reference",
+    "fastaURL": "https://storage.googleapis.com/deepvariant/case-study-testdata/GCA_000001405.15_GRCh38_no_alt_analysis_set.fa",
+    "indexURL": "https://storage.googleapis.com/deepvariant/case-study-testdata/GCA_000001405.15_GRCh38_no_alt_analysis_set.fa.fai"
+  },
+  "locus": "chr20:10002130-10002360",
+  "tracks": [
+    {
+      "name": "HG002 PacBio HiFi",
+      "type": "alignment",
+      "format": "bam",
+      "url": "https://storage.googleapis.com/deepvariant/pacbio-case-study-testdata/HG002.pfda_challenge.grch38.phased.chr20.bam",
+      "indexURL": "https://storage.googleapis.com/deepvariant/pacbio-case-study-testdata/HG002.pfda_challenge.grch38.phased.chr20.bam.bai",
+      "showCoverage": true,
+      "showMismatches": true,
+      "height": 280
+    },
+    {
+      "name": "HG002 NovaSeq 35x",
+      "type": "alignment",
+      "format": "bam",
+      "url": "https://storage.googleapis.com/deepvariant/case-study-testdata/HG002.novaseq.pcr-free.35x.dedup.grch38_no_alt.chr20.bam",
+      "indexURL": "https://storage.googleapis.com/deepvariant/case-study-testdata/HG002.novaseq.pcr-free.35x.dedup.grch38_no_alt.chr20.bam.bai",
+      "showCoverage": true,
+      "showMismatches": true,
+      "height": 280
+    },
+    {
+      "name": "GIAB T2T-Q100 Truth",
+      "type": "variant",
+      "format": "vcf",
+      "url": "https://storage.googleapis.com/deepvariant/case-study-testdata/GRCh38_HG2-T2TQ100-V1.1_smvar.vcf.gz",
+      "indexURL": "https://storage.googleapis.com/deepvariant/case-study-testdata/GRCh38_HG2-T2TQ100-V1.1_smvar.vcf.gz.tbi"
+    },
+    {
+      "name": "GIAB Benchmark BED",
+      "type": "annotation",
+      "format": "bed",
+      "url": "https://storage.googleapis.com/deepvariant/case-study-testdata/GRCh38_HG2-T2TQ100-V1.1_smvar.benchmark.bed"
+    },
+    {
+      "name": "MANE Select Genes (v1.0)",
+      "type": "annotation",
+      "format": "bigbed",
+      "url": "https://hgdownload.soe.ucsc.edu/gbdb/hg38/mane/mane.1.0.bb"
+    }
+  ]
+}

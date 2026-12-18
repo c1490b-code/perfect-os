@@ -1,0 +1,31 @@
+{
+  "registry_name": "PERFECT-OS MODULE REGISTRY",
+  "registry_version": "2.0.0",
+  "modules": [
+    {
+      "name": "HG002 CASE STUDY",
+      "id": "hg002-case-study",
+      "module_version": "2.0.0",
+      "perfect_os_compatibility": "2.0",
+      "category": "genomics",
+      "platform": "Android ARM64 / Termux",
+      "runtime": "Python",
+      "viewer": "IGV.js",
+      "viewer_port": 8771,
+      "launcher": "launch.sh",
+      "command": "bin/hg002",
+      "capabilities": [
+        "HG002 PacBio HiFi visualization",
+        "HG002 NovaSeq 35x visualization",
+        "GIAB truth and benchmark tracks",
+        "MANE Select gene annotation",
+        "Variant comparison reporting"
+      ],
+      "execution_policy": {
+        "local_execution": true,
+        "automatic_variant_calling": false,
+        "external_services_required_for_viewer_data": true
+      }
+    }
+  ]
+}

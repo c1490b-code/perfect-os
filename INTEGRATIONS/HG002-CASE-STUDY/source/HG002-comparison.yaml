@@ -1,0 +1,79 @@
+meta:
+  subtitle: "Simultaneous comparison of HG002 PacBio HiFi phased long reads and HG002 Illumina NovaSeq 150bp paired-end short reads against GIAB T2T-Q100 v1.1."
+  region: "chr20:10002130-10002360"
+
+reference: "gs://deepvariant/case-study-testdata/GCA_000001405.15_GRCh38_no_alt_analysis_set.fa"
+
+view:
+  sidebar_collapsed: true
+  expanded_insertions: []
+
+tracks:
+  "HG002 PacBio HiFi":
+    path: "gs://deepvariant/pacbio-case-study-testdata/HG002.pfda_challenge.grch38.phased.chr20.bam"
+    type: "bam"
+    hidden: false
+    color_mode: "haplotype"
+    group_by: "haplotype"
+    sort_by: "start"
+    read_size: "normal"
+    pair_reads: false
+    link_supplementary: true
+    custom_tag: "AS"
+    max_reads: 10000
+
+  "HG002 PacBio HiFi Coverage":
+    type: "coverage"
+    parent: "HG002 PacBio HiFi"
+    hidden: false
+
+  "HG002 NovaSeq 35x":
+    path: "gs://deepvariant/case-study-testdata/HG002.novaseq.pcr-free.35x.dedup.grch38_no_alt.chr20.bam"
+    type: "bam"
+    hidden: false
+    color_mode: "haplotype"
+    group_by: "haplotype"
+    sort_by: "start"
+    read_size: "normal"
+    pair_reads: false
+    link_supplementary: true
+    custom_tag: "AS"
+    max_reads: 10000
+
+  "HG002 NovaSeq 35x Coverage":
+    type: "coverage"
+    parent: "HG002 NovaSeq 35x"
+    hidden: false
+
+  "HG002 NovaSeq 35x (2)":
+    path: "gs://deepvariant/case-study-testdata/HG002.novaseq.pcr-free.35x.dedup.grch38_no_alt.chr20.bam"
+    type: "bam"
+    hidden: false
+    color_mode: "haplotype"
+    group_by: "haplotype"
+    sort_by: "start"
+    read_size: "normal"
+    pair_reads: false
+    link_supplementary: true
+    custom_tag: "AS"
+    max_reads: 10000
+
+  "HG002 NovaSeq 35x (2) Coverage":
+    type: "coverage"
+    parent: "HG002 NovaSeq 35x (2)"
+    hidden: false
+
+  "GIAB T2T-Q100 Truth":
+    path: "gs://deepvariant/case-study-testdata/GRCh38_HG2-T2TQ100-V1.1_smvar.vcf.gz"
+    type: "vcf"
+    hidden: false
+
+  "GIAB Benchmark BED":
+    path: "gs://deepvariant/case-study-testdata/GRCh38_HG2-T2TQ100-V1.1_smvar.benchmark.bed"
+    type: "bed"
+    hidden: false
+
+  "MANE Select Genes (v1.0)":
+    path: "https://hgdownload.soe.ucsc.edu/gbdb/hg38/mane/mane.1.0.bb"
+    type: "bed"
+    hidden: false
