@@ -1,0 +1,15 @@
+{
+  "name": "PERFECT AI",
+  "publisher": "CTHB / PERFECT-OS",
+  "version": "0.1.0-beta",
+  "category": [
+    "artificial-intelligence",
+    "android",
+    "device-assistant",
+    "local-ai"
+  ],
+  "description": "Local AI and Android companion assistant using compatible on-device language models.",
+  "status": "public-project-listing",
+  "model_weights_included": false,
+  "checkout": false
+}
